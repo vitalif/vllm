@@ -269,8 +269,8 @@ class Qwen4ExpQSAAttention(Qwen3NextAttention, AttentionLayerBase):
         model_config = vllm_config.model_config
         if cache_config is None:
             raise ValueError("Qwen4Exp QSA requires a paged KV cache")
-        if model_config.dtype != torch.bfloat16:
-            raise NotImplementedError("Qwen4Exp QSA currently requires BF16")
+        #if model_config.dtype != torch.bfloat16:
+        #    raise NotImplementedError("Qwen4Exp QSA currently requires BF16")
         if cache_config.cache_dtype not in (
             "auto",
             "bfloat16",
